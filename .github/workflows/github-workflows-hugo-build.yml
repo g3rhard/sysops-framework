@@ -57,10 +57,12 @@ jobs:
           name: hugo-site
           path: public/
 
-  # Generate PDF files dynamically
+  # Generate PDF files dynamically (releases/main only - heavy LaTeX build,
+  # not needed for dependency/PR validation)
   generate-pdf:
     runs-on: ubuntu-latest
     needs: build-site
+    if: github.event_name != 'pull_request'
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

@@ -3,26 +3,47 @@
   "extends": [
     ":pinDevDependencies",
     "config:recommended",
-    "docker:pinDigests",
     "helpers:pinGitHubActionDigests"
   ],
   "assignees": ["g3rhard"],
+  "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "groupName": "Docker dependencies",
-      "matchCategories": ["docker"]
+      "description": "Bucket 1: GitHub Actions (digest/minor/patch) - one PR, weekly, automerge",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "groupName": "GitHub Actions",
+      "schedule": ["before 5am on monday"],
+      "automerge": true,
+      "automergeType": "pr"
     },
     {
-      "groupName": "Kubernetes dependencies",
-      "matchCategories": ["kubernetes"]
+      "description": "Bucket 1b: GitHub Actions majors - one PR/month, manual merge",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "GitHub Actions (major)",
+      "schedule": ["before 5am on the first day of the month"]
     },
     {
-      "groupName": "Continuous Integration dependencies",
-      "matchCategories": ["ci"]
+      "description": "Bucket 2: site/npm deps incl. CSS tooling (minor/patch) - one PR, weekly, automerge",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Site dependencies (npm)",
+      "schedule": ["before 5am on monday"],
+      "automerge": true,
+      "automergeType": "pr"
     },
     {
-      "groupName": "Continuous Delivery dependencies",
-      "matchCategories": ["cd"]
+      "description": "Bucket 2b: npm majors (sass v2, postcss-cli v12, ...) - one PR/month, manual merge",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Site dependencies (npm, major)",
+      "schedule": ["before 5am on the first day of the month"]
+    },
+    {
+      "description": "Bucket 3: Hugo modules (go.mod / docsy) - own PR",
+      "matchManagers": ["gomod"],
+      "groupName": "Hugo modules"
     }
   ]
 }

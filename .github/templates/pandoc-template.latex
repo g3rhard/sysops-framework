@@ -95,6 +95,22 @@
 % Define arraybackslash command for table formatting
 \providecommand{\arraybackslash}{\let\\\tabularnewline}
 
+% Define pandocbounded command for Pandoc >= 3.6 compatibility
+% (emitted around \includegraphics for images with size constraints;
+%  bounds oversized images to \maxwidth like the stock pandoc template)
+\makeatletter
+\newcommand{\pandocbounded}[1]{%
+  \begingroup
+  \setbox\z@=\hbox{#1}%
+  \ifdim\wd\z@>\maxwidth
+    \resizebox{\maxwidth}{!}{\usebox\z@}%
+  \else
+    \usebox\z@
+  \fi
+  \endgroup
+}
+\makeatother
+
 % Define Shaded environment for code blocks
 \definecolor{shadecolor}{RGB}{248,248,248}
 \newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
